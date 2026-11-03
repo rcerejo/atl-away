@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="standalone-state"><span className="eyebrow blue">ATL / AWAY</span><h1>This route doesn’t go anywhere.</h1><p>Head back to your flight search and find somewhere worth going.</p><a className="primary-button" href="/">Back to flight search</a></main>}
