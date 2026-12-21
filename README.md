@@ -1,6 +1,8 @@
 # ATL / Away
 
-Find cheap round-trip flights from **Atlanta (ATL)**, compare them with typical route prices, and save trips worth taking. Runs locally with **no API key or cloud account**.
+ATL / Away is a local flight comparison app for round trips from **Atlanta (ATL)**. Filter by budget and travel preferences, see how fares compare with typical prices for the route, and save options to verify in Google Flights. It runs without an API key or cloud account.
+
+**Built with React, TypeScript, Cloudflare Workers, D1, and Drizzle.** The [finder](app/finder.tsx) calls a Worker API that searches fares in small batches, caches recent results, and stores preferences and saved fares in local D1. See the [search and cache flow](lib/monitor.ts).
 
 ## Run locally
 
@@ -30,9 +32,9 @@ Start with **Preferences**, save your choices, then select **Check live flights*
 
 - Google Flights is scraped directly. Requests may be blocked or the page format may change.
 - Prices can be cached for six hours. Saved trips are snapshots; confirm the final fare, return itinerary, and baggage fees before booking.
-- Typical ranges come from the source, rather than an average calculated by this app. Missing comparisons remain unrated.
+- Google Flights supplies the typical fare ranges. Missing comparisons remain unrated.
 - “Anywhere” covers a curated set of 12 destinations. Specific airport codes override the region.
-- The local server is a **single-user workspace on this computer**. It is not a public multi-user deployment.
+- The local server runs as a **single-user workspace on this computer**.
 
 Your preferences and saved trips live in `.wrangler/state/`, which is ignored by Git. No email or notification setup is used.
 
@@ -52,4 +54,4 @@ For architecture, optional API access, deployment, and troubleshooting, see [Dev
 
 ## License
 
-MIT. Third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the vendored plugin's license.
+[MIT](LICENSE). Third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the vendored plugin's license.
